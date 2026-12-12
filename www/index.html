@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR SCHOOL</title>
+  <style>
+    :root {
+      --bg: #070b19;
+      --card: #0f172a;
+      --cyan: #00f3ff;
+      --pink: #ff007f;
+      --amber: #ffae00;
+      --text: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    
+    /* Neon Header */
+    header {
+      text-align: center;
+      padding: 20px 15px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+    }
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 8px var(--cyan), 0 0 18px var(--pink);
+    }
+    header p { font-size: 12px; color: var(--cyan); margin-top: 4px; }
+
+    /* Navigation Tabs */
+    .nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 12px;
+      background: #0b1124;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav button {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 8px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: var(--cyan);
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    /* Sections */
+    .section { display: none; padding: 15px; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 15px;
+    }
+    h2 { font-size: 18px; color: var(--amber); margin-bottom: 12px; text-shadow: 0 0 6px rgba(255,174,0,0.4); }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #070b19;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-cyan { background: var(--cyan); color: #000; box-shadow: 0 0 12px rgba(0,243,255,0.5); }
+    .btn-pink { background: var(--pink); color: #fff; box-shadow: 0 0 12px rgba(255,0,127,0.5); }
+    .btn-amber { background: var(--amber); color: #000; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .paid { background: rgba(0, 243, 255, 0.2); color: var(--cyan); }
+    .due { background: rgba(255, 0, 127, 0.2); color: var(--pink); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>YOUR SCHOOL</h1>
+    <p>Smart Campus Management Portal</p>
+  </header>
+
+  <div class="nav">
+    <button class="active" onclick="openTab('admission', this)">1. Admissions</button>
+    <button onclick="openTab('stuAtt', this)">2. Student Attendance</button>
+    <button onclick="openTab('teaAtt', this)">3. Teacher Attendance</button>
+    <button onclick="openTab('notices', this)">4. Notices</button>
+    <button onclick="openTab('fees', this)">5. Fees & Receipt</button>
+    <button onclick="openTab('results', this)">6. Results</button>
+    <button onclick="openTab('record', this)">7. Study Record</button>
+  </div>
+
+  <!-- 1. ONLINE ADMISSIONS -->
+  <div id="admission" class="section active">
+    <div class="card">
+      <h2>Online Admission Form</h2>
+      <input type="text" id="admName" placeholder="Student Full Name" />
+      <select id="admClass">
+        <option value="">Select Class</option>
+        <option>Class 1 to 5</option>
+        <option>Class 6 to 8</option>
+        <option>Class 9 & 10</option>
+        <option>Class 11 & 12</option>
+      </select>
+      <input type="tel" id="admPhone" placeholder="Parent WhatsApp Number (e.g. 9198XXXXXXXX)" />
+      <label style="font-size:12px; color:#94a3b8;">Upload Birth Certificate / Marksheet / ID:</label>
+      <input type="file" id="admDocs" multiple />
+      <button class="btn btn-cyan" onclick="submitAdmission()">Submit Online Application</button>
+    </div>
+    <div class="card" id="admList">
+      <h2>Submitted Applications</h2>
+      <p style="font-size:13px; color:#94a3b8;">No new applications yet.</p>
+    </div>
+  </div>
+
+  <!-- 2. STUDENT ATTENDANCE & WHATSAPP ALERTS -->
+  <div id="stuAtt" class="section">
+    <div class="card">
+      <h2>Student Attendance + WhatsApp Alert</h2>
+      <div class="row">
+        <div>
+          <strong>Aarav Sharma</strong><br><small>Class 10-A | Parent: 919876543210</small>
+        </div>
+        <div>
+          <button class="badge paid" onclick="alert('Aarav marked PRESENT')">Present</button>
+          <button class="badge due" onclick="sendAbsentWA('Aarav Sharma', '919876543210')">Absent + WA</button>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <strong>Ananya Verma</strong><br><small>Class 10-A | Parent: 919811223344</small>
+        </div>
+        <div>
+          <button class="badge paid" onclick="alert('Ananya marked PRESENT')">Present</button>
+          <button class="badge due" onclick="sendAbsentWA('Ananya Verma', '919811223344')">Absent + WA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TEACHER ATTENDANCE & ABSENCE REASON -->
+  <div id="teaAtt" class="section">
+    <div class="card">
+      <h2>Teacher Attendance & Absence Log</h2>
+      <input type="text" id="teaName" placeholder="Teacher Name" />
+      <select id="teaStatus" onchange="document.getElementById('reasonBox').style.display = this.value==='Absent'?'block':'none'">
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+      </select>
+      <div id="reasonBox" style="display:none;">
+        <select id="teaReasonCat">
+          <option>Medical Leave</option>
+          <option>Personal / Family Work</option>
+          <option>Official School Duty</option>
+        </select>
+        <textarea id="teaReasonNote" placeholder="Write detailed reason for absence..."></textarea>
+      </div>
+      <button class="btn btn-pink" onclick="logTeacher()">Save Teacher Attendance</button>
+    </div>
+    <div class="card" id="teaLogList">
+      <h2>Today's Teacher Log</h2>
+    </div>
+  </div>
+
+  <!-- 4. SCHOOL NOTICES BROADCAST -->
+  <div id="notices" class="section">
+    <div class="card">
+      <h2>Broadcast School Notice</h2>
+      <input type="text" id="noticeTitle" placeholder="Notice Title (e.g. Holiday Tomorrow)" />
+      <textarea id="noticeBody" rows="3" placeholder="Write notice message for all parents..."></textarea>
+      <button class="btn btn-amber" onclick="broadcastNotice()">Publish & Send to All Parents</button>
+    </div>
+    <div class="card" id="noticeBoard">
+      <h2>Recent Notices</h2>
+    </div>
+  </div>
+
+  <!-- 5. FEE MANAGEMENT & RECEIPTS -->
+  <div id="fees" class="section">
+    <div class="card">
+      <h2>Fee Status & Instant Receipt</h2>
+      <div class="row">
+        <div>
+          <strong>Term 1 Tuition Fee</strong><br><small>Amount: ₹4,500 | Due: 15th</small>
+        </div>
+        <span id="feeBadge" class="badge due">DUE</span>
+      </div>
+      <br>
+      <button class="btn btn-pink" onclick="sendFeeReminder()">Send WhatsApp Fee Reminder</button>
+      <button class="btn btn-cyan" onclick="payFeeAndReceipt()">Pay Online & Download Receipt</button>
+      <div id="receiptBox" style="display:none; margin-top:14px; padding:12px; border:1px dashed var(--cyan); border-radius:8px;">
+        <strong style="color:var(--cyan);">OFFICIAL FEE RECEIPT - YOUR SCHOOL</strong>
+        <p style="font-size:13px; margin-top:6px;">Receipt No: #YS-2026-884<br>Amount Paid: ₹4,500 (UPI)<br>Status: PAID IN FULL</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ONLINE RESULTS -->
+  <div id="results" class="section">
+    <div class="card">
+      <h2>Online Exam Result</h2>
+      <p style="font-size:13px; color:#94a3b8; margin-bottom:10px;">Student: Aarav Sharma | Class 10-A</p>
+      <div class="row"><span>Mathematics</span><strong>94 / 100</strong></div>
+      <div class="row"><span>Science</span><strong>89 / 100</strong></div>
+      <div class="row"><span>English</span><strong>92 / 100</strong></div>
+      <div class="row"><span>Computer Science</span><strong>96 / 100</strong></div>
+      <div class="row"><strong style="color:var(--cyan);">Percentage: 92.75%</strong><strong style="color:var(--amber);">Grade: A1</strong></div>
+      <br>
+      <button class="btn btn-cyan" onclick="window.print()">Download / Save Result PDF</button>
+    </div>
+  </div>
+
+  <!-- 7. STUDENT STUDY RECORD -->
+  <div id="record" class="section">
+    <div class="card">
+      <h2>Student Study Record</h2>
+      <p style="font-size:13px; color:var(--cyan); margin-bottom:10px;">Digital Academic Profile</p>
+      <div class="row"><span>Overall Attendance</span><strong>94%</strong></div>
+      <div class="row"><span>Assignments Completed</span><strong>18 / 20</strong></div>
+      <div class="row"><span>Class Performance</span><strong>Excellent (Top 5%)</strong></div>
+      <div class="row"><span>Learning History</span><strong>2024-26 Honor Roll</strong></div>
+      <br>
+      <input type="text" id="newRemark" placeholder="Add new assignment or teacher note..." />
+      <button class="btn btn-pink" onclick="addStudyNote()">Update Study Record</button>
+      <div id="studyNotes" style="margin-top:10px; font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function submitAdmission() {
+      const name = document.getElementById('admName').value;
+      const cls = document.getElementById('admClass').value;
+      const docs = document.getElementById('admDocs').files.length;
+      if (!name || !cls) return alert('Please enter student name and class');
+      const list = document.getElementById('admList');
+      list.innerHTML += `<div class="row"><div><strong>${name}</strong> (${cls})<br><small>${docs} document(s) uploaded</small></div><span class="badge paid">Pending Review</span></div>`;
+      alert('Online admission submitted with documents!');
+    }
+
+    function sendAbsentWA(student, phone) {
+      const msg = encodeURIComponent(`Dear Parent, your ward ${student} is marked ABSENT today. - YOUR SCHOOL`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function logTeacher() {
+      const name = document.getElementById('teaName').value;
+      const status = document.getElementById('teaStatus').value;
+      const reason = status === 'Absent' ? ` (${document.getElementById('teaReasonCat').value}: ${document.getElementById('teaReasonNote').value})` : '';
+      if (!name) return alert('Enter teacher name');
+      document.getElementById('teaLogList').innerHTML += `<div class="row"><span><strong>${name}</strong>${reason}</span><span class="badge ${status==='Present'?'paid':'due'}">${status}</span></div>`;
+    }
+
+    function broadcastNotice() {
+      const title = document.getElementById('noticeTitle').value;
+      const body = document.getElementById('noticeBody').value;
+      if (!title || !body) return alert('Enter notice title and message');
+      document.getElementById('noticeBoard').innerHTML += `<div class="row"><div><strong style="color:var(--cyan);">${title}</strong><br><small>${body}</small></div></div>`;
+      const msg = encodeURIComponent(`*YOUR SCHOOL NOTICE*\n*${title}*\n${body}`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function sendFeeReminder() {
+      const msg = encodeURIComponent(`Dear Parent, Term 1 fee of Rs. 4,500 is due for YOUR SCHOOL. Please pay online via the app.`);
+      window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+    }
+
+    function payFeeAndReceipt() {
+      document.getElementById('feeBadge').innerText = 'PAID';
+      document.getElementById('feeBadge').className = 'badge paid';
+      document.getElementById('receiptBox').style.display = 'block';
+      alert('Payment Successful! Instant Receipt Generated.');
+    }
+
+    function addStudyNote() {
+      const note = document.getElementById('newRemark').value;
+      if (!note) return;
+      document.getElementById('studyNotes').innerHTML += `<p style="padding:6px 0; border-bottom:1px solid #1e293b;">• ${note}</p>`;
+      document.getElementById('newRemark').value = '';
+    }
+  </script>
+</body>
+</html>
