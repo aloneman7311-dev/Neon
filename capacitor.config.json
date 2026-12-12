@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourschool.app",
+  "appName": "YOUR SCHOOL",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
